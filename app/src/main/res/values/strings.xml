@@ -1,0 +1,127 @@
+<resources>
+    <string name="app_name">StylishKit</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_style_font">Style Font</string>
+    <string name="nav_word_repeater">Word Repeater</string>
+    <string name="nav_kamu">Kamu</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_copy">COPY</string>
+    <string name="action_copied_check">Tersalin ✓</string>
+    <string name="action_close">Tutup</string>
+    <string name="copied_toast">Tersalin!</string>
+    <string name="empty_copy_hint">Ketik teks terlebih dahulu</string>
+    <string name="toggle_theme_to_dark_cd">Ganti ke tema Dark Soft</string>
+    <string name="toggle_theme_to_light_cd">Ganti ke tema Light Soft</string>
+    <string name="open_drawer_cd">Buka menu navigasi</string>
+
+    <!-- Style Font Screen -->
+    <string name="style_font_title">StylishKit</string>
+    <string name="style_font_subtitle">Ubah teks biasa jadi gaya Unicode keren</string>
+    <string name="style_font_input_hint">Ketik teks kamu di sini...</string>
+    <string name="style_font_sample_text">StylishKit</string>
+    <string name="style_font_more_options_cd">Opsi lainnya</string>
+    <string name="style_font_action_share">Bagikan</string>
+    <string name="style_font_action_copy">Salin</string>
+    <string name="style_font_action_favorite">Favorit</string>
+    <string name="style_tab_abc">ABC</string>
+    <string name="style_tab_favorites">Favorit</string>
+    <string name="style_tab_design">Desain</string>
+    <string name="style_tab_history">History</string>
+    <string name="style_tab_favorites_empty">Tidak ada favorit!</string>
+    <string name="style_tab_history_empty">Belum ada riwayat teks.</string>
+
+    <!-- Word Repeater / Text Repeater Screen -->
+    <string name="word_repeater_title">Text Repeater</string>
+    <string name="word_repeater_subtitle">Ulang teks cepat dengan berbagai bentuk unik</string>
+    <string name="repeater_input_label">MASUKAN TEKS</string>
+    <string name="repeater_input_placeholder">Ketik teks kamu di sini...</string>
+    <string name="repeater_shape_label">PILIH BENTUK</string>
+    <string name="shape_normal">Normal</string>
+    <string name="shape_wave">Wave</string>
+    <string name="shape_circular">Circular</string>
+    <string name="shape_triangle">Triangle</string>
+    <string name="shape_zigzag">Zigzag</string>
+    <string name="shape_square">Square</string>
+    <string name="shape_alternate">Alternate</string>
+    <string name="repeater_limit_label">Limit</string>
+    <string name="repeater_repeat_button">Ulangi</string>
+    <string name="repeater_result_label">HASIL</string>
+    <string name="repeater_result_placeholder">Hasil pengulangan akan tampil di sini</string>
+    <string name="repeater_reset_button">Reset</string>
+
+    <!-- Kamu / Profile Screen -->
+    <string name="kamu_title">Kamu</string>
+    <string name="kamu_app_description">Dari teks biasa, jadi teks yang punya gaya. StylishKit bantu lu ubah cara ngetik jadi lebih keren, lebih aesthetic, dan gampang dipake di mana aja.</string>
+    <string name="kamu_avatar_cd">Ikon aplikasi StylishKit</string>
+
+    <string name="menu_settings_title">Pengaturan</string>
+    <string name="menu_settings_subtitle">Ukuran teks, riwayat &amp; favorit</string>
+    <string name="menu_about_title">Tentang Aplikasi</string>
+    <string name="menu_about_subtitle">Versi %1$s • Informasi aplikasi</string>
+    <string name="menu_share_title">Bagikan Aplikasi</string>
+    <string name="menu_share_subtitle">Ajak teman pakai StylishKit</string>
+    <string name="menu_feedback_title">Kirim Masukan</string>
+    <string name="menu_feedback_subtitle">Request font baru / lapor bug</string>
+
+    <!-- Why StylishKit Cards -->
+    <string name="why_section_title">✨ Kenapa StylishKit?</string>
+    <string name="why_card_1_title" formatted="false">100% Gratis</string>
+    <string name="why_card_1_desc">Semua style bisa dipake, gak ada yang dikunci.</string>
+    <string name="why_card_2_title">Gak Perlu Bayar</string>
+    <string name="why_card_2_desc">Gak ada top up, gak ada langganan.</string>
+    <string name="why_card_3_title">Tanpa Iklan</string>
+    <string name="why_card_3_desc">Gak ada iklan pop-up yang ganggu.</string>
+    <string name="why_card_4_title">Teks Auto Bagus Dan Aesthetic</string>
+    <string name="why_card_4_desc">Tinggal ketik biasa, langsung jadi bagus.</string>
+    <string name="why_card_5_title">Simple Tanpa Ribet</string>
+    <string name="why_card_5_desc">Buka, ketik, copy, tempel. Beres.</string>
+
+    <!-- Settings Modal -->
+    <string name="settings_sheet_title">Pengaturan Tampilan</string>
+    <string name="settings_preview_size_section">Ukuran Teks Preview</string>
+    <string name="preview_size_small">Kecil</string>
+    <string name="preview_size_medium">Sedang</string>
+    <string name="preview_size_large">Besar</string>
+
+    <string name="settings_more_section">Koleksi &amp; Aktivitas</string>
+    <string name="settings_history_title">Riwayat</string>
+    <string name="settings_history_subtitle_empty">Belum ada teks yang disalin</string>
+    <string name="settings_history_subtitle_count">%1$d teks tersimpan</string>
+    <string name="settings_favorites_title">Favorit</string>
+    <string name="settings_favorites_subtitle_empty">Belum ada gaya font favorit</string>
+    <string name="settings_favorites_subtitle_count">%1$d gaya font favorit</string>
+
+    <!-- History Sheet -->
+    <string name="history_sheet_title">Riwayat</string>
+    <string name="history_clear_all">Hapus Semua Riwayat</string>
+    <string name="history_empty_message">Belum ada riwayat teks. Teks yang kamu salin dari Style Font atau Word Repeater akan muncul di sini.</string>
+    <string name="history_cleared_toast">Semua riwayat dihapus</string>
+    <string name="history_tap_to_copy">Ketuk untuk salin lagi</string>
+
+    <!-- Favorites Sheet -->
+    <string name="favorites_sheet_title">Favorit</string>
+    <string name="favorites_empty_message">Belum ada gaya font favorit. Ketuk ikon titik tiga (⋮) lalu pilih Favorit pada halaman Style Font.</string>
+    <string name="favorite_remove_cd">Hapus dari favorit</string>
+
+    <!-- About Modal -->
+    <string name="about_version_label">Versi %1$s</string>
+    <string name="about_details" formatted="false">StylishKit membantu kamu mengubah teks biasa menjadi puluhan gaya huruf Unicode unik dan mengulang teks secara instan tanpa koneksi internet. Semua proses berjalan 100% di perangkatmu.</string>
+
+    <!-- Share & Feedback -->
+    <string name="share_chooser_title">Bagikan StylishKit</string>
+    <string name="share_message" formatted="false">Yuk ubah teks biasa jadi teks keren untuk WhatsApp, Instagram, dan TikTok pakai StylishKit! Gratis, ringan, dan 100% offline.</string>
+    <string name="feedback_email">bimmjhi@gmail.com</string>
+    <string name="feedback_subject">Masukan untuk StylishKit</string>
+    <string name="feedback_body">Halo, saya mau kasih masukan / request font: </string>
+    <string name="feedback_unavailable_msg">Aplikasi email tidak ditemukan di perangkat ini.</string>
+
+    <!-- Local Notifications -->
+    <string name="notification_channel_name">Pengingat Gaya</string>
+    <string name="notification_channel_desc">Pengingat lokal otomatis untuk mencoba gaya teks baru</string>
+    <string name="kamu_notifications_title">Notifikasi</string>
+    <string name="kamu_notifications_on_desc">Aktif • Setiap 3 hari jam 19:00 WIB</string>
+    <string name="kamu_notifications_off_desc">Nonaktif • Notifikasi dihentikan</string>
+    <string name="notification_permission_denied">Izin notifikasi ditolak di pengaturan perangkat.</string>
+</resources>

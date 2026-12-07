@@ -1,0 +1,6 @@
+{
+  "name": "StylishKit",
+  "description": "Semua alat ketik dalam satu kit. Font aesthetic, penanda garis, favorit, dan history. Gratis, tanpa iklan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
