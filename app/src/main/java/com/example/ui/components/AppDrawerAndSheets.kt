@@ -76,7 +76,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.BuildConfig
 import com.example.R
 import com.example.data.CopyHistoryItem
 import com.example.data.PreviewTextSize
@@ -928,9 +927,9 @@ fun readAppVersionName(context: Context): String {
             @Suppress("DEPRECATION")
             context.packageManager.getPackageInfo(context.packageName, 0)
         }
-        packageInfo.versionName ?: BuildConfig.VERSION_NAME
+        packageInfo.versionName ?: "1.0"
     } catch (_: Exception) {
-        BuildConfig.VERSION_NAME
+        "1.0"
     }
 }
 
