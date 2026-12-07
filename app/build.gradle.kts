@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.bimmjhi.stylishtex"
+    namespace = "com.example"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.bimmjhi.stylishtex"
+        applicationId = "com.example"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
