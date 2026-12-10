@@ -124,4 +124,27 @@
     <string name="kamu_notifications_on_desc">Aktif • Setiap 3 hari jam 19:00 WIB</string>
     <string name="kamu_notifications_off_desc">Nonaktif • Notifikasi dihentikan</string>
     <string name="notification_permission_denied">Izin notifikasi ditolak di pengaturan perangkat.</string>
+
+    <!-- App Update Checker & Popup -->
+    <string name="update_available_title">Pembaruan tersedia</string>
+    <string name="update_later_button">Nanti</string>
+    <string name="update_now_button">Perbarui</string>
+    <string name="update_check_title">Cek Pembaruan</string>
+    <string name="update_check_subtitle">Periksa versi terbaru StylishKit</string>
+    <string name="update_checking_msg">Memeriksa pembaruan…</string>
+    <string name="update_latest_toast">Kamu sudah pakai versi terbaru</string>
+    <string name="update_offline_toast">Tidak dapat memeriksa pembaruan sekarang</string>
+    <string name="update_open_url_error">Tidak dapat membuka tautan pembaruan</string>
+    <string name="footer_version_label">Versi %1$s</string>
+
+    <!-- Simbol Aesthetic Section (Home) -->
+    <string name="symbols_section_title">Simbol Aesthetic</string>
+    <string name="symbols_section_subtitle">Klik untuk salin</string>
+    <string name="symbols_copy_all">Salin Semua</string>
+    <string name="symbols_cat_all">Semua</string>
+    <string name="symbols_cat_love">Love</string>
+    <string name="symbols_cat_star">Bintang</string>
+    <string name="symbols_cat_divider">Divider</string>
+    <string name="symbols_cat_other">Lainnya</string>
+    <string name="symbol_copied_toast">Simbol disalin ✓</string>
 </resources>

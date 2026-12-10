@@ -1,8 +1,6 @@
 package com.example.ui.theme
 
 import android.app.Activity
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -111,25 +109,6 @@ fun StylishTextTheme(
     val isDark = themeMode == AppThemeMode.DARK_SOFT
     val targetScheme = if (isDark) DarkSoftColorScheme else LightSoftColorScheme
 
-    val animSpec = tween<Color>(durationMillis = 240)
-    val animatedScheme = targetScheme.copy(
-        primary = animateColorAsState(targetScheme.primary, animSpec, label = "primary").value,
-        onPrimary = animateColorAsState(targetScheme.onPrimary, animSpec, label = "onPrimary").value,
-        primaryContainer = animateColorAsState(targetScheme.primaryContainer, animSpec, label = "primaryContainer").value,
-        onPrimaryContainer = animateColorAsState(targetScheme.onPrimaryContainer, animSpec, label = "onPrimaryContainer").value,
-        secondary = animateColorAsState(targetScheme.secondary, animSpec, label = "secondary").value,
-        secondaryContainer = animateColorAsState(targetScheme.secondaryContainer, animSpec, label = "secondaryContainer").value,
-        onSecondaryContainer = animateColorAsState(targetScheme.onSecondaryContainer, animSpec, label = "onSecondaryContainer").value,
-        background = animateColorAsState(targetScheme.background, animSpec, label = "background").value,
-        onBackground = animateColorAsState(targetScheme.onBackground, animSpec, label = "onBackground").value,
-        surface = animateColorAsState(targetScheme.surface, animSpec, label = "surface").value,
-        onSurface = animateColorAsState(targetScheme.onSurface, animSpec, label = "onSurface").value,
-        surfaceVariant = animateColorAsState(targetScheme.surfaceVariant, animSpec, label = "surfaceVariant").value,
-        onSurfaceVariant = animateColorAsState(targetScheme.onSurfaceVariant, animSpec, label = "onSurfaceVariant").value,
-        outline = animateColorAsState(targetScheme.outline, animSpec, label = "outline").value,
-        outlineVariant = animateColorAsState(targetScheme.outlineVariant, animSpec, label = "outlineVariant").value,
-    )
-
     val softColors = if (isDark) {
         SoftAccentColors(
             softShadow = DarkSoftShadow,
@@ -176,7 +155,7 @@ fun StylishTextTheme(
 
     CompositionLocalProvider(LocalSoftColors provides softColors) {
         MaterialTheme(
-            colorScheme = animatedScheme,
+            colorScheme = targetScheme,
             typography = StylishTypography,
             shapes = StylishShapes,
             content = content,

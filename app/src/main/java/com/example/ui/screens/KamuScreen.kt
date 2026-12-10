@@ -60,6 +60,7 @@ import com.example.ui.components.SoftCard
 import com.example.ui.components.ThemeToggleButton
 import com.example.ui.theme.AppThemeMode
 import com.example.ui.theme.LocalSoftColors
+import com.example.update.AppUpdateChecker
 
 @Composable
 fun KamuScreen(
@@ -313,6 +314,16 @@ fun KamuScreen(
             }
 
             Spacer(modifier = Modifier.height(20.dp))
+
+            Text(
+                text = stringResource(R.string.footer_version_label, AppUpdateChecker.CURRENT_VERSION),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .padding(bottom = 8.dp)
+                    .testTag("kamu_footer_version"),
+            )
         }
     }
 }

@@ -92,14 +92,18 @@ fun SoftCard(
 ) {
     val softColors = LocalSoftColors.current
     val shape = RoundedCornerShape(cornerRadius)
+    val cardModifier = if (elevation > 0.dp) {
+        modifier.shadow(
+            elevation = elevation,
+            shape = shape,
+            ambientColor = softColors.softShadow,
+            spotColor = softColors.softShadow,
+        )
+    } else {
+        modifier
+    }
     Surface(
-        modifier = modifier
-            .shadow(
-                elevation = elevation,
-                shape = shape,
-                ambientColor = softColors.softShadow,
-                spotColor = softColors.softShadow,
-            ),
+        modifier = cardModifier,
         shape = shape,
         color = containerColor,
         border = BorderStroke(1.dp, softColors.cardBorder),

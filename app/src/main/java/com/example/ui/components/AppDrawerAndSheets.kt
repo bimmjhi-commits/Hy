@@ -4,7 +4,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -42,6 +41,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.core.net.toUri
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -86,6 +86,7 @@ import com.example.ui.theme.DarkSoftOnSurfaceVariant
 import com.example.ui.theme.DarkSoftPrimary
 import com.example.ui.theme.DarkSoftSurface
 import com.example.ui.theme.DarkSoftSurfaceVariant
+import com.example.update.AppUpdateChecker
 
 @Composable
 fun StylishDrawerContent(
@@ -95,8 +96,7 @@ fun StylishDrawerContent(
     onSendFeedback: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
-    val appVersion = remember(context) { readAppVersionName(context) }
+    val appVersion = AppUpdateChecker.CURRENT_VERSION
 
     ModalDrawerSheet(
         modifier = modifier
@@ -264,6 +264,7 @@ fun AppModalSheets(
     previewTextSize: PreviewTextSize,
     favoriteStyles: List<FontStyleItem>,
     copyHistory: List<CopyHistoryItem>,
+    isCheckingUpdate: Boolean,
     onDismissSettings: () -> Unit,
     onOpenHistory: () -> Unit,
     onDismissHistory: () -> Unit,
@@ -274,10 +275,11 @@ fun AppModalSheets(
     onToggleFavorite: (String) -> Unit,
     onCopyText: (text: String, sourceLabel: String) -> Unit,
     onClearHistory: () -> Unit,
+    onCheckForUpdate: () -> Unit,
     onShowMessage: (String) -> Unit,
 ) {
     val context = LocalContext.current
-    val appVersion = remember(context) { readAppVersionName(context) }
+    val appVersion = AppUpdateChecker.CURRENT_VERSION
 
     if (showSettingsSheet) {
         BackHandler { onDismissSettings() }
@@ -368,6 +370,20 @@ fun AppModalSheets(
                     },
                     onClick = onOpenFavorites,
                     modifier = Modifier.testTag("settings_menu_favorites"),
+                )
+
+                SettingsActionRowCard(
+                    icon = Icons.Rounded.SystemUpdate,
+                    title = stringResource(R.string.update_check_title),
+                    subtitle = if (isCheckingUpdate) {
+                        stringResource(R.string.update_checking_msg)
+                    } else {
+                        stringResource(R.string.update_check_subtitle)
+                    },
+                    onClick = {
+                        if (!isCheckingUpdate) onCheckForUpdate()
+                    },
+                    modifier = Modifier.testTag("settings_menu_check_update"),
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -638,7 +654,28 @@ fun AppModalSheets(
                     textAlign = TextAlign.Center,
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(4.dp))
+
+                FilledTonalButton(
+                    onClick = {
+                        if (!isCheckingUpdate) onCheckForUpdate()
+                    },
+                    enabled = !isCheckingUpdate,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("about_check_update_button"),
+                    shape = RoundedCornerShape(16.dp),
+                ) {
+                    Text(
+                        text = if (isCheckingUpdate) {
+                            stringResource(R.string.update_checking_msg)
+                        } else {
+                            stringResource(R.string.update_check_title)
+                        },
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                }
 
                 Button(
                     onClick = onDismissAbout,
@@ -913,23 +950,6 @@ private fun FavoriteStyleCard(
                 onCopyClick = onCopyClick,
             )
         }
-    }
-}
-
-fun readAppVersionName(context: Context): String {
-    return try {
-        val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            context.packageManager.getPackageInfo(
-                context.packageName,
-                android.content.pm.PackageManager.PackageInfoFlags.of(0),
-            )
-        } else {
-            @Suppress("DEPRECATION")
-            context.packageManager.getPackageInfo(context.packageName, 0)
-        }
-        packageInfo.versionName ?: "1.0"
-    } catch (_: Exception) {
-        "1.0"
     }
 }
 

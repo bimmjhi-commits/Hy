@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>MY APK STORE</title>
+
+  <!-- Fallback font paling mirip jika file font MADE EVOLVE SANS EVO belum terpasang lokal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    @font-face {
+      font-family: 'MADE EVOLVE SANS EVO';
+      src:
+        local('MADE EVOLVE SANS EVO Regular'),
+        local('MADE EVOLVE SANS EVO'),
+        local('MADEEvolveSansEVO-Regular'),
+        url('MADE_EVOLVE_SANS_EVO_Regular.woff2') format('woff2'),
+        url('MADEEvolveSansEVO-Regular.woff2') format('woff2'),
+        url('MADE Evolve Sans EVO Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'MADE EVOLVE SANS EVO';
+      src:
+        local('MADE EVOLVE SANS EVO Bold'),
+        local('MADEEvolveSansEVO-Bold'),
+        url('MADE_EVOLVE_SANS_EVO_Bold.woff2') format('woff2'),
+        url('MADEEvolveSansEVO-Bold.woff2') format('woff2'),
+        url('MADE Evolve Sans EVO Bold.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+    }
+
+    *,
+    body,
+    h1,
+    h2,
+    h3,
+    p,
+    button,
+    input,
+    textarea,
+    a {
+      font-family: 'MADE EVOLVE SANS EVO', 'Archivo', 'Space Grotesk', sans-serif !important;
+    }
+
+    :root {
+      --bg-cream: #FFF4E4;
+      --bg-white: #FFFFFF;
+      --black: #000000;
+      --accent-green: #00E87A;
+      --accent-yellow: #FFDC58;
+      --accent-pink: #FF90E8;
+      --accent-red: #FF5C5C;
+      --accent-blue: #7DF9FF;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--black);
+      font-weight: 400;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100dvh;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-white);
+      border-bottom: 3px solid var(--black);
+      padding: 14px 16px;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 3.8vw, 2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .apk-counter {
+      margin: 0;
+      display: inline-block;
+      background-color: var(--accent-yellow);
+      border: 3px solid var(--black);
+      box-shadow: 3px 3px 0px var(--black);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      background-color: var(--bg-white);
+      border: 3px solid var(--black);
+      box-shadow: 4px 4px 0px var(--black);
+      padding: 12px 44px 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--black);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #444444;
+      font-weight: 400;
+    }
+
+    .search-input:focus {
+      background-color: #FFFDF7;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: 2px solid var(--black);
+      background-color: var(--accent-pink);
+      color: var(--black);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+
+    /* MAIN CONTAINER & RESPONSIVE GRID */
+    .main-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 14px 104px 14px;
+    }
+
+    .apk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .main-content {
+        padding: 22px 20px 110px 20px;
+      }
+
+      .apk-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .apk-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    /* APK CARD */
+    .apk-card {
+      position: relative;
+      background-color: var(--bg-white);
+      border: 3px solid var(--black);
+      box-shadow: 6px 6px 0px var(--black);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .apk-icon-box {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      background-color: var(--bg-cream);
+      border: 3px solid var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .apk-card {
+        padding: 16px;
+      }
+
+      .apk-icon-box {
+        width: 64px;
+        height: 64px;
+      }
+    }
+
+    .apk-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .apk-icon-fallback {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    /* THREE-DOTS MENU */
+    .card-menu-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .menu-trigger-btn {
+      width: 38px;
+      height: 38px;
+      background-color: var(--bg-white);
+      border: 2px solid var(--black);
+      box-shadow: 3px 3px 0px var(--black);
+      color: var(--black);
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .menu-trigger-btn:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(3px, 3px);
+    }
+
+    .card-dropdown {
+      position: absolute;
+      right: 0;
+      top: 44px;
+      z-index: 30;
+      background-color: var(--bg-white);
+      border: 3px solid var(--black);
+      box-shadow: 4px 4px 0px var(--black);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 122px;
+    }
+
+    .card-dropdown.open {
+      display: flex;
+    }
+
+    .btn-action-small {
+      width: 100%;
+      min-height: 38px;
+      border: 2px solid var(--black);
+      box-shadow: 3px 3px 0px var(--black);
+      color: var(--black);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 10px;
+      text-align: center;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .btn-action-small:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(3px, 3px);
+    }
+
+    .btn-edit {
+      background-color: var(--accent-yellow);
+    }
+
+    .btn-delete {
+      background-color: var(--accent-red);
+    }
+
+    /* CARD BODY */
+    .apk-name {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.25;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .apk-name {
+        font-size: 1.08rem;
+      }
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 2px solid var(--black);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.2;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .badge-version {
+      background-color: var(--accent-blue);
+    }
+
+    .badge-size {
+      background-color: var(--bg-cream);
+    }
+
+    .apk-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: #111111;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .card-spacer {
+      flex: 1 1 auto;
+    }
+
+    /* DOWNLOAD BUTTON */
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--accent-green);
+      border: 3px solid var(--black);
+      box-shadow: 4px 4px 0px var(--black);
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      user-select: none;
+    }
+
+    .btn-download:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(4px, 4px);
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      background-color: var(--bg-white);
+      border: 3px solid var(--black);
+      box-shadow: 6px 6px 0px var(--black);
+      padding: 36px 20px;
+      text-align: center;
+      max-width: 520px;
+      margin: 32px auto 0 auto;
+    }
+
+    .empty-state-title {
+      margin: 0 0 8px 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .empty-state-text {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+
+    /* FLOATING ACTION BUTTON (+) */
+    .fab-add {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      width: 62px;
+      height: 62px;
+      background-color: var(--accent-pink);
+      border: 3px solid var(--black);
+      box-shadow: 5px 5px 0px var(--black);
+      color: var(--black);
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .fab-add:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(5px, 5px);
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+      background-color: var(--bg-white);
+      border: 3px solid var(--black);
+      box-shadow: 6px 6px 0px var(--black);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--black);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .btn-close-modal {
+      width: 40px;
+      height: 40px;
+      background-color: var(--accent-red);
+      border: 2px solid var(--black);
+      box-shadow: 3px 3px 0px var(--black);
+      color: var(--black);
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .btn-close-modal:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(3px, 3px);
+    }
+
+    /* FORM FIELDS */
+    .apk-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      background-color: var(--bg-white);
+      border: 3px solid var(--black);
+      box-shadow: 4px 4px 0px var(--black);
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--black);
+      outline: none;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .icon-picker-box {
+      border: 3px solid var(--black);
+      background-color: var(--bg-cream);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .icon-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .icon-preview-frame {
+      width: 60px;
+      height: 60px;
+      border: 3px solid var(--black);
+      background-color: var(--bg-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .icon-upload-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .btn-upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 12px;
+      background-color: var(--accent-yellow);
+      border: 2px solid var(--black);
+      box-shadow: 3px 3px 0px var(--black);
+      color: var(--black);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .btn-upload-label:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(3px, 3px);
+    }
+
+    .btn-clear-icon {
+      min-height: 42px;
+      padding: 8px 12px;
+      background-color: var(--bg-white);
+      border: 2px solid var(--black);
+      box-shadow: 3px 3px 0px var(--black);
+      color: var(--black);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .btn-clear-icon:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(3px, 3px);
+    }
+
+    .form-error {
+      display: none;
+      background-color: var(--accent-red);
+      border: 3px solid var(--black);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-height: 48px;
+      background-color: var(--accent-green);
+      border: 3px solid var(--black);
+      box-shadow: 4px 4px 0px var(--black);
+      color: var(--black);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 12px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .btn-primary:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(4px, 4px);
+    }
+
+    .btn-secondary {
+      min-height: 48px;
+      background-color: var(--bg-white);
+      border: 3px solid var(--black);
+      box-shadow: 4px 4px 0px var(--black);
+      color: var(--black);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 12px 18px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .btn-secondary:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(4px, 4px);
+    }
+
+    .btn-danger-confirm {
+      flex: 1;
+      min-height: 48px;
+      background-color: var(--accent-red);
+      border: 3px solid var(--black);
+      box-shadow: 4px 4px 0px var(--black);
+      color: var(--black);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 12px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .btn-danger-confirm:active {
+      box-shadow: 0px 0px 0px var(--black);
+      transform: translate(4px, 4px);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <h1 class="brand-title">MY APK STORE</h1>
+        <p id="apkCounter" class="apk-counter">0 APK tersimpan di HP ini</p>
+      </div>
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Cari nama APK..."
+          autocomplete="off"
+          aria-label="Cari APK"
+        />
+        <button id="clearSearchBtn" class="search-clear-btn" type="button" aria-label="Hapus pencarian">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div id="apkGrid" class="apk-grid"></div>
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <h2 id="emptyStateTitle" class="empty-state-title">KOSONG</h2>
+      <p id="emptyStateText" class="empty-state-text">Belum ada APK. Pencet tombol + buat nambah.</p>
+    </div>
+  </main>
+
+  <button id="fabAddBtn" class="fab-add" type="button" aria-label="Tambah APK">+</button>
+
+  <!-- MODAL TAMBAH / EDIT APK -->
+  <div id="apkModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apkModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="apkModalTitle" class="modal-title">TAMBAH APK</h2>
+        <button id="closeApkModalBtn" class="btn-close-modal" type="button" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="apkForm" class="apk-form" novalidate>
+        <input id="editIdInput" type="hidden" value="" />
+
+        <div class="form-group">
+          <label class="form-label" for="apkNameInput">NAMA APK *</label>
+          <input id="apkNameInput" class="form-input" type="text" placeholder="Contoh: StylishKit Mod" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="apkVersionInput">VERSI *</label>
+            <input id="apkVersionInput" class="form-input" type="text" placeholder="v1.0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="apkSizeInput">UKURAN (OPSIONAL)</label>
+            <input id="apkSizeInput" class="form-input" type="text" placeholder="25 MB" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="apkLinkInput">LINK DOWNLOAD *</label>
+          <input
+            id="apkLinkInput"
+            class="form-input"
+            type="url"
+            placeholder="https://mediafire.com/... atau drive.google.com/..."
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="apkIconUrlInput">ICON APK (UPLOAD GALERI ATAU LINK)</label>
+          <div class="icon-picker-box">
+            <div class="icon-preview-row">
+              <div id="iconPreviewBox" class="icon-preview-frame"></div>
+              <div class="icon-upload-actions">
+                <label class="btn-upload-label" for="apkIconFileInput">PILIH DARI GALERI</label>
+                <input id="apkIconFileInput" class="file-input-hidden" type="file" accept="image/*" />
+                <button id="clearIconBtn" class="btn-clear-icon" type="button">RESET ICON</button>
+              </div>
+            </div>
+            <input
+              id="apkIconUrlInput"
+              class="form-input"
+              type="url"
+              placeholder="Atau paste link gambar (https://...)"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="apkDescInput">DESKRIPSI (OPSIONAL)</label>
+          <textarea id="apkDescInput" class="form-textarea" placeholder="Catatan singkat tentang APK ini..."></textarea>
+        </div>
+
+        <div id="formErrorBox" class="form-error"></div>
+
+        <div class="modal-footer">
+          <button id="cancelApkModalBtn" class="btn-secondary" type="button">BATAL</button>
+          <button id="saveApkBtn" class="btn-primary" type="submit">SIMPAN APK</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">HAPUS APK?</h2>
+        <button id="closeConfirmBtn" class="btn-close-modal" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <p id="confirmMessage" style="margin: 0; font-size: 0.95rem;"></p>
+      <div class="modal-footer">
+        <button id="cancelDeleteBtn" class="btn-secondary" type="button">BATAL</button>
+        <button id="confirmDeleteBtn" class="btn-danger-confirm" type="button">YA, HAPUS</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'my_apks';
+
+      const apkGrid = document.getElementById('apkGrid');
+      const apkCounter = document.getElementById('apkCounter');
+      const emptyState = document.getElementById('emptyState');
+      const emptyStateTitle = document.getElementById('emptyStateTitle');
+      const emptyStateText = document.getElementById('emptyStateText');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const fabAddBtn = document.getElementById('fabAddBtn');
+
+      const apkModal = document.getElementById('apkModal');
+      const apkModalTitle = document.getElementById('apkModalTitle');
+      const closeApkModalBtn = document.getElementById('closeApkModalBtn');
+      const cancelApkModalBtn = document.getElementById('cancelApkModalBtn');
+      const apkForm = document.getElementById('apkForm');
+      const editIdInput = document.getElementById('editIdInput');
+      const apkNameInput = document.getElementById('apkNameInput');
+      const apkVersionInput = document.getElementById('apkVersionInput');
+      const apkSizeInput = document.getElementById('apkSizeInput');
+      const apkLinkInput = document.getElementById('apkLinkInput');
+      const apkIconFileInput = document.getElementById('apkIconFileInput');
+      const apkIconUrlInput = document.getElementById('apkIconUrlInput');
+      const clearIconBtn = document.getElementById('clearIconBtn');
+      const iconPreviewBox = document.getElementById('iconPreviewBox');
+      const apkDescInput = document.getElementById('apkDescInput');
+      const formErrorBox = document.getElementById('formErrorBox');
+      const saveApkBtn = document.getElementById('saveApkBtn');
+
+      const confirmModal = document.getElementById('confirmModal');
+      const closeConfirmBtn = document.getElementById('closeConfirmBtn');
+      const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+      const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+      const confirmMessage = document.getElementById('confirmMessage');
+
+      let apks = loadApks();
+      let searchQuery = '';
+      let uploadedBase64Icon = '';
+      let pendingDeleteId = null;
+
+      function defaultApkSvg() {
+        return (
+          '<svg class="apk-icon-fallback" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<rect x="3" y="8" width="18" height="12" fill="#00E87A" stroke="#000000" stroke-width="2.2"/>' +
+          '<path d="M7 8C7 5.23858 9.23858 3 12 3C14.7614 3 17 5.23858 17 8" stroke="#000000" stroke-width="2.2"/>' +
+          '<line x1="8" y1="3" x2="9.5" y2="5.5" stroke="#000000" stroke-width="2.2"/>' +
+          '<line x1="16" y1="3" x2="14.5" y2="5.5" stroke="#000000" stroke-width="2.2"/>' +
+          '<rect x="9" y="12" width="6" height="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>' +
+          '</svg>'
+        );
+      }
+
+      function loadApks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveApks(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          return true;
+        } catch (err) {
+          showFormError('Memori LocalStorage penuh. Gunakan ukuran icon lebih kecil atau link gambar.');
+          return false;
+        }
+      }
+
+      function normalizeExternalUrl(rawUrl) {
+        const trimmed = (rawUrl || '').trim();
+        if (!trimmed) return '';
+        if (/^javascript:/i.test(trimmed) || /^vbscript:/i.test(trimmed)) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        if (/^data:image\//i.test(trimmed)) return trimmed;
+        return 'https://' + trimmed;
+      }
+
+      function normalizeIconUrl(rawUrl) {
+        const trimmed = (rawUrl || '').trim();
+        if (!trimmed) return '';
+        if (/^data:image\//i.test(trimmed)) return trimmed;
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        if (/^javascript:/i.test(trimmed) || /^vbscript:/i.test(trimmed)) return '';
+        return 'https://' + trimmed;
+      }
+
+      function createIconElement(iconSrc, altText) {
+        const box = document.createElement('div');
+        box.className = 'apk-icon-box';
+
+        if (!iconSrc) {
+          box.innerHTML = defaultApkSvg();
+          return box;
+        }
+
+        const img = document.createElement('img');
+        img.className = 'apk-icon-img';
+        img.alt = altText || 'Icon APK';
+        img.loading = 'lazy';
+        img.onerror = function () {
+          box.innerHTML = defaultApkSvg();
+        };
+        img.src = iconSrc;
+        box.appendChild(img);
+        return box;
+      }
+
+      function renderPreviewIcon(iconSrc) {
+        iconPreviewBox.innerHTML = '';
+        if (!iconSrc) {
+          iconPreviewBox.innerHTML = defaultApkSvg();
+          return;
+        }
+        const img = document.createElement('img');
+        img.className = 'apk-icon-img';
+        img.alt = 'Preview Icon';
+        img.onerror = function () {
+          iconPreviewBox.innerHTML = defaultApkSvg();
+        };
+        img.src = iconSrc;
+        iconPreviewBox.appendChild(img);
+      }
+
+      function closeAllDropdowns() {
+        const openMenus = document.querySelectorAll('.card-dropdown.open');
+        openMenus.forEach(function (menu) {
+          menu.classList.remove('open');
+        });
+      }
+
+      function render() {
+        apkCounter.textContent = apks.length + ' APK tersimpan di HP ini';
+        clearSearchBtn.classList.toggle('visible', searchQuery.trim().length > 0);
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = q
+          ? apks.filter(function (item) {
+              return (item.name || '').toLowerCase().includes(q);
+            })
+          : apks;
+
+        apkGrid.innerHTML = '';
+
+        if (apks.length === 0) {
+          apkGrid.style.display = 'none';
+          emptyState.style.display = 'block';
+          emptyStateTitle.textContent = 'BELUM ADA APK';
+          emptyStateText.textContent = 'Belum ada APK. Pencet tombol + buat nambah.';
+          return;
+        }
+
+        if (filtered.length === 0) {
+          apkGrid.style.display = 'none';
+          emptyState.style.display = 'block';
+          emptyStateTitle.textContent = 'TIDAK DITEMUKAN';
+          emptyStateText.textContent = 'Tidak ada APK dengan nama "' + searchQuery.trim() + '".';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+        apkGrid.style.display = 'grid';
+
+        filtered.forEach(function (apk) {
+          const card = document.createElement('article');
+          card.className = 'apk-card';
+
+          const cardTop = document.createElement('div');
+          cardTop.className = 'card-top';
+
+          const iconEl = createIconElement(apk.icon, apk.name);
+          cardTop.appendChild(iconEl);
+
+          const menuWrap = document.createElement('div');
+          menuWrap.className = 'card-menu-wrap';
+
+          const menuBtn = document.createElement('button');
+          menuBtn.className = 'menu-trigger-btn';
+          menuBtn.type = 'button';
+          menuBtn.setAttribute('aria-label', 'Opsi ' + apk.name);
+          menuBtn.textContent = '⋮';
+
+          const dropdown = document.createElement('div');
+          dropdown.className = 'card-dropdown';
+
+          const editBtn = document.createElement('button');
+          editBtn.className = 'btn-action-small btn-edit';
+          editBtn.type = 'button';
+          editBtn.textContent = 'EDIT';
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.className = 'btn-action-small btn-delete';
+          deleteBtn.type = 'button';
+          deleteBtn.textContent = 'HAPUS';
+
+          dropdown.appendChild(editBtn);
+          dropdown.appendChild(deleteBtn);
+          menuWrap.appendChild(menuBtn);
+          menuWrap.appendChild(dropdown);
+          cardTop.appendChild(menuWrap);
+          card.appendChild(cardTop);
+
+          menuBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = dropdown.classList.contains('open');
+            closeAllDropdowns();
+            if (!isOpen) {
+              dropdown.classList.add('open');
+            }
+          });
+
+          editBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeAllDropdowns();
+            openEditModal(apk.id);
+          });
+
+          deleteBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeAllDropdowns();
+            openConfirmModal(apk.id);
+          });
+
+          const titleEl = document.createElement('h2');
+          titleEl.className = 'apk-name';
+          titleEl.textContent = apk.name;
+          card.appendChild(titleEl);
+
+          const badgesRow = document.createElement('div');
+          badgesRow.className = 'badges-row';
+
+          const versionBadge = document.createElement('span');
+          versionBadge.className = 'badge badge-version';
+          versionBadge.textContent = apk.version;
+          badgesRow.appendChild(versionBadge);
+
+          if (apk.size && apk.size.trim()) {
+            const sizeBadge = document.createElement('span');
+            sizeBadge.className = 'badge badge-size';
+            sizeBadge.textContent = apk.size.trim();
+            badgesRow.appendChild(sizeBadge);
+          }
+
+          card.appendChild(badgesRow);
+
+          if (apk.description && apk.description.trim()) {
+            const descEl = document.createElement('p');
+            descEl.className = 'apk-desc';
+            descEl.textContent = apk.description.trim();
+            card.appendChild(descEl);
+          }
+
+          const spacer = document.createElement('div');
+          spacer.className = 'card-spacer';
+          card.appendChild(spacer);
+
+          const downloadBtn = document.createElement('a');
+          downloadBtn.className = 'btn-download';
+          downloadBtn.href = normalizeExternalUrl(apk.link) || '#';
+          downloadBtn.target = '_blank';
+          downloadBtn.rel = 'noopener noreferrer';
+          downloadBtn.textContent = 'DOWNLOAD';
+          card.appendChild(downloadBtn);
+
+          apkGrid.appendChild(card);
+        });
+      }
+
+      function showFormError(msg) {
+        formErrorBox.textContent = msg;
+        formErrorBox.classList.add('visible');
+      }
+
+      function clearFormError() {
+        formErrorBox.textContent = '';
+        formErrorBox.classList.remove('visible');
+      }
+
+      function openAddModal() {
+        clearFormError();
+        apkForm.reset();
+        editIdInput.value = '';
+        uploadedBase64Icon = '';
+        apkModalTitle.textContent = 'TAMBAH APK';
+        saveApkBtn.textContent = 'SIMPAN APK';
+        renderPreviewIcon('');
+        apkModal.classList.add('open');
+        setTimeout(function () {
+          apkNameInput.focus();
+        }, 50);
+      }
+
+      function openEditModal(id) {
+        const target = apks.find(function (item) {
+          return item.id === id;
+        });
+        if (!target) return;
+
+        clearFormError();
+        apkForm.reset();
+        editIdInput.value = target.id;
+        apkNameInput.value = target.name || '';
+        apkVersionInput.value = target.version || '';
+        apkSizeInput.value = target.size || '';
+        apkLinkInput.value = target.link || '';
+        apkDescInput.value = target.description || '';
+
+        const existingIcon = target.icon || '';
+        if (/^data:image\//i.test(existingIcon)) {
+          uploadedBase64Icon = existingIcon;
+          apkIconUrlInput.value = '';
+        } else {
+          uploadedBase64Icon = '';
+          apkIconUrlInput.value = existingIcon;
+        }
+
+        renderPreviewIcon(existingIcon);
+        apkModalTitle.textContent = 'EDIT APK';
+        saveApkBtn.textContent = 'SIMPAN PERUBAHAN';
+        apkModal.classList.add('open');
+      }
+
+      function closeApkModal() {
+        apkModal.classList.remove('open');
+      }
+
+      function openConfirmModal(id) {
+        const target = apks.find(function (item) {
+          return item.id === id;
+        });
+        if (!target) return;
+        pendingDeleteId = id;
+        confirmMessage.textContent = 'Yakin mau hapus "' + target.name + '" dari daftar APK di HP ini?';
+        confirmModal.classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        pendingDeleteId = null;
+        confirmModal.classList.remove('open');
+      }
+
+      function compressImageToBase64(file, maxDim, callback) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            try {
+              const dataUrl = canvas.toDataURL('image/png');
+              if (dataUrl.length > 260000) {
+                callback(canvas.toDataURL('image/jpeg', 0.85));
+              } else {
+                callback(dataUrl);
+              }
+            } catch (err) {
+              callback(event.target.result);
+            }
+          };
+          img.onerror = function () {
+            showFormError('File gambar tidak valid atau rusak.');
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      apkIconFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        clearFormError();
+        compressImageToBase64(file, 192, function (base64Str) {
+          uploadedBase64Icon = base64Str;
+          apkIconUrlInput.value = '';
+          renderPreviewIcon(uploadedBase64Icon);
+        });
+      });
+
+      apkIconUrlInput.addEventListener('input', function () {
+        const val = apkIconUrlInput.value.trim();
+        if (val) {
+          uploadedBase64Icon = '';
+          apkIconFileInput.value = '';
+          renderPreviewIcon(normalizeIconUrl(val));
+        } else {
+          renderPreviewIcon('');
+        }
+      });
+
+      clearIconBtn.addEventListener('click', function () {
+        uploadedBase64Icon = '';
+        apkIconFileInput.value = '';
+        apkIconUrlInput.value = '';
+        renderPreviewIcon('');
+      });
+
+      apkForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearFormError();
+
+        const name = apkNameInput.value.trim();
+        const version = apkVersionInput.value.trim();
+        const size = apkSizeInput.value.trim();
+        const rawLink = apkLinkInput.value.trim();
+        const description = apkDescInput.value.trim();
+
+        if (!name) {
+          showFormError('Nama APK wajib diisi.');
+          apkNameInput.focus();
+          return;
+        }
+
+        if (!version) {
+          showFormError('Versi APK wajib diisi.');
+          apkVersionInput.focus();
+          return;
+        }
+
+        const cleanLink = normalizeExternalUrl(rawLink);
+        if (!cleanLink) {
+          showFormError('Link download wajib diisi dengan URL yang valid.');
+          apkLinkInput.focus();
+          return;
+        }
+
+        const iconUrlVal = normalizeIconUrl(apkIconUrlInput.value);
+        const finalIcon = uploadedBase64Icon || iconUrlVal || '';
+
+        const editId = editIdInput.value;
+        const nextList = apks.slice();
+
+        if (editId) {
+          const idx = nextList.findIndex(function (item) {
+            return item.id === editId;
+          });
+          if (idx !== -1) {
+            nextList[idx] = {
+              id: editId,
+              name: name,
+              version: version,
+              size: size,
+              link: cleanLink,
+              icon: finalIcon,
+              description: description,
+              updatedAt: Date.now()
+            };
+          }
+        } else {
+          nextList.unshift({
+            id: 'apk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            name: name,
+            version: version,
+            size: size,
+            link: cleanLink,
+            icon: finalIcon,
+            description: description,
+            createdAt: Date.now()
+          });
+        }
+
+        if (!saveApks(nextList)) return;
+        apks = nextList;
+        closeApkModal();
+        render();
+      });
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        render();
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        searchQuery = '';
+        searchInput.value = '';
+        render();
+        searchInput.focus();
+      });
+
+      fabAddBtn.addEventListener('click', openAddModal);
+      closeApkModalBtn.addEventListener('click', closeApkModal);
+      cancelApkModalBtn.addEventListener('click', closeApkModal);
+
+      closeConfirmBtn.addEventListener('click', closeConfirmModal);
+      cancelDeleteBtn.addEventListener('click', closeConfirmModal);
+      confirmDeleteBtn.addEventListener('click', function () {
+        if (!pendingDeleteId) return;
+        const nextList = apks.filter(function (item) {
+          return item.id !== pendingDeleteId;
+        });
+        if (!saveApks(nextList)) return;
+        apks = nextList;
+        closeConfirmModal();
+        render();
+      });
+
+      apkModal.addEventListener('click', function (e) {
+        if (e.target === apkModal) closeApkModal();
+      });
+
+      confirmModal.addEventListener('click', function (e) {
+        if (e.target === confirmModal) closeConfirmModal();
+      });
+
+      document.addEventListener('click', function () {
+        closeAllDropdowns();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllDropdowns();
+          closeApkModal();
+          closeConfirmModal();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -14,6 +14,9 @@ import com.example.domain.WordRepeaterEngine
 import com.example.domain.WordRepeaterResult
 import com.example.notifications.LocalReminderScheduler
 import com.example.ui.theme.AppThemeMode
+import com.example.update.AppUpdateChecker
+import com.example.update.AppUpdateInfo
+import com.example.update.UpdateCheckOutcome
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -83,8 +86,20 @@ class StylishTextViewModel(application: Application) : AndroidViewModel(applicat
 
     private val _toastMessage = MutableStateFlow<String?>(null)
     val toastMessage: StateFlow<String?> = _toastMessage.asStateFlow()
+
+    private val _updateInfo = MutableStateFlow<AppUpdateInfo?>(null)
+    val updateInfo: StateFlow<AppUpdateInfo?> = _updateInfo.asStateFlow()
+
+    private val _isCheckingUpdate = MutableStateFlow(false)
+    val isCheckingUpdate: StateFlow<Boolean> = _isCheckingUpdate.asStateFlow()
+
     private var toastJob: Job? = null
     private var repeatJob: Job? = null
+    private var updateCheckJob: Job? = null
+
+    init {
+        checkForUpdate(manual = false)
+    }
 
     fun onStyleInputChange(newText: String) {
         val effectiveText = newText.ifEmpty { sampleText }
@@ -175,11 +190,43 @@ class StylishTextViewModel(application: Application) : AndroidViewModel(applicat
         LocalReminderScheduler.ensureScheduled(getApplication())
     }
 
-    fun showToast(message: String) {
+    fun checkForUpdate(manual: Boolean) {
+        updateCheckJob?.cancel()
+        updateCheckJob = viewModelScope.launch {
+            if (manual) {
+                _isCheckingUpdate.value = true
+            }
+            val outcome = AppUpdateChecker.checkUpdate()
+            _isCheckingUpdate.value = false
+            when (outcome) {
+                is UpdateCheckOutcome.Available -> {
+                    _updateInfo.value = outcome.info
+                }
+                UpdateCheckOutcome.UpToDate -> {
+                    if (manual) {
+                        showToast(getApplication<Application>().getString(R.string.update_latest_toast))
+                    }
+                }
+                UpdateCheckOutcome.Failed -> {
+                    if (manual) {
+                        showToast(getApplication<Application>().getString(R.string.update_offline_toast))
+                    }
+                }
+            }
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        if (_updateInfo.value?.forceUpdate != true) {
+            _updateInfo.value = null
+        }
+    }
+
+    fun showToast(message: String, durationMs: Long = 1800L) {
         toastJob?.cancel()
         _toastMessage.update { message }
         toastJob = viewModelScope.launch {
-            delay(1800L)
+            delay(durationMs)
             _toastMessage.update { null }
         }
     }

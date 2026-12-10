@@ -164,4 +164,58 @@ class StylishTextUnitTest {
         assertTrue(strike.contains("\uD83D\uDD25"))
         assertTrue(upsideDown.startsWith("\uD83D\uDD25"))
     }
+
+    @Test
+    fun `app update checker compares semantic versions accurately`() {
+        assertTrue(com.example.update.AppUpdateChecker.isNewerVersion("2.0", "1.0"))
+        assertTrue(com.example.update.AppUpdateChecker.isNewerVersion("v1.10", "1.2"))
+        assertTrue(com.example.update.AppUpdateChecker.isNewerVersion("1.0.1", "1.0"))
+        assertTrue(!com.example.update.AppUpdateChecker.isNewerVersion("1.0", "1.0"))
+        assertTrue(!com.example.update.AppUpdateChecker.isNewerVersion("1.0", "2.0"))
+    }
+
+    @Test
+    fun `app update checker parses version json payload`() {
+        val raw = """
+            {
+              "latest_version": "2.0",
+              "apk_size": "12,4 MB",
+              "changelog": "• Pindah halaman super cepat\n• Perbaikan bug crash",
+              "apk_url": "https://github.com/bimmjhi-commits/Hy/releases/download/v2.0/stylishkit-v2.apk",
+              "force_update": false
+            }
+        """.trimIndent()
+        val parsed = com.example.update.AppUpdateChecker.parseVersionJson(raw)
+        assertTrue(parsed != null)
+        assertEquals("2.0", parsed?.latestVersion)
+        assertEquals("12,4 MB", parsed?.apkSize)
+        assertEquals(2, parsed?.changelogLines?.size)
+        assertEquals("Pindah halaman super cepat", parsed?.changelogLines?.get(0))
+        assertEquals("Perbaikan bug crash", parsed?.changelogLines?.get(1))
+        assertEquals(false, parsed?.forceUpdate)
+    }
+
+    @Test
+    fun `aesthetic symbol catalog has at least 60 unique symbols across 4 categories`() {
+        val all = com.example.domain.AestheticSymbolCatalog.symbols
+        assertTrue(all.size >= 60)
+        assertEquals(all.size, all.map { it.id }.toSet().size)
+        assertEquals(all.size, all.map { it.symbol }.toSet().size)
+
+        val love = com.example.domain.AestheticSymbolCatalog.filterByCategory(com.example.domain.SymbolCategory.LOVE)
+        val star = com.example.domain.AestheticSymbolCatalog.filterByCategory(com.example.domain.SymbolCategory.STAR)
+        val divider = com.example.domain.AestheticSymbolCatalog.filterByCategory(com.example.domain.SymbolCategory.DIVIDER)
+        val other = com.example.domain.AestheticSymbolCatalog.filterByCategory(com.example.domain.SymbolCategory.OTHER)
+
+        assertTrue(love.isNotEmpty())
+        assertTrue(star.isNotEmpty())
+        assertTrue(divider.isNotEmpty())
+        assertTrue(other.isNotEmpty())
+        assertEquals(all.size, love.size + star.size + divider.size + other.size)
+
+        val copiedLove = com.example.domain.AestheticSymbolCatalog.joinSymbolsForCopy(love, com.example.domain.SymbolCategory.LOVE)
+        assertTrue(copiedLove.contains("♡"))
+        val copiedDivider = com.example.domain.AestheticSymbolCatalog.joinSymbolsForCopy(divider, com.example.domain.SymbolCategory.DIVIDER)
+        assertTrue(copiedDivider.contains('\n'))
+    }
 }

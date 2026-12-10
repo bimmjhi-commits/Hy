@@ -11,9 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -22,9 +20,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -70,7 +65,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,6 +74,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -93,6 +88,7 @@ import com.example.ui.StylishTextViewModel
 import com.example.ui.components.AppModalSheets
 import com.example.ui.components.CopiedFloatingToast
 import com.example.ui.components.StylishDrawerContent
+import com.example.ui.components.UpdateAvailableDialog
 import com.example.ui.components.sendFeedbackEmail
 import com.example.ui.components.shareApp
 import com.example.ui.screens.KamuScreen
@@ -143,22 +139,13 @@ class MainActivity : ComponentActivity() {
             var showSplash by rememberSaveable { mutableStateOf(true) }
 
             StylishTextTheme(themeMode = themeMode) {
-                AnimatedContent(
-                    targetState = showSplash,
-                    transitionSpec = {
-                        fadeIn(tween(durationMillis = 280)) togetherWith
-                            fadeOut(tween(durationMillis = 280))
-                    },
-                    label = "splash_to_app",
-                ) { isSplash ->
-                    if (isSplash) {
-                        SplashScreen(onFinished = { showSplash = false })
-                    } else {
-                        StylishTextApp(
-                            viewModel = viewModel,
-                            openStyleFontSignal = openStyleFontSignal,
-                        )
-                    }
+                if (showSplash) {
+                    SplashScreen(onFinished = { showSplash = false })
+                } else {
+                    StylishTextApp(
+                        viewModel = viewModel,
+                        openStyleFontSignal = openStyleFontSignal,
+                    )
                 }
             }
         }
@@ -199,14 +186,23 @@ fun StylishTextApp(
     val styleFontState by viewModel.styleFontState.collectAsStateWithLifecycle()
     val wordRepeaterState by viewModel.wordRepeaterState.collectAsStateWithLifecycle()
     val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
+    val updateInfo by viewModel.updateInfo.collectAsStateWithLifecycle()
+    val isCheckingUpdate by viewModel.isCheckingUpdate.collectAsStateWithLifecycle()
 
     var selectedTab by rememberSaveable { mutableStateOf(StylishTab.STYLE_FONT) }
+    var visitedTabNames by rememberSaveable { mutableStateOf(listOf(StylishTab.STYLE_FONT.name)) }
     var showSettingsSheet by remember { mutableStateOf(false) }
     var showHistorySheet by remember { mutableStateOf(false) }
     var showFavoritesSheet by remember { mutableStateOf(false) }
     var showAboutSheet by remember { mutableStateOf(false) }
     var askedNotificationPermissionOnce by rememberSaveable { mutableStateOf(false) }
-    val stateHolder = rememberSaveableStateHolder()
+
+    val showPage: (StylishTab) -> Unit = { page ->
+        if (page.name !in visitedTabNames) {
+            visitedTabNames = visitedTabNames + page.name
+        }
+        selectedTab = page
+    }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -230,7 +226,7 @@ fun StylishTextApp(
 
     LaunchedEffect(openStyleFontSignal) {
         if (openStyleFontSignal > 0) {
-            selectedTab = StylishTab.STYLE_FONT
+            showPage(StylishTab.STYLE_FONT)
             showSettingsSheet = false
             showHistorySheet = false
             showFavoritesSheet = false
@@ -241,14 +237,14 @@ fun StylishTextApp(
         }
     }
 
-    val anyModalOpen = showSettingsSheet || showHistorySheet || showFavoritesSheet || showAboutSheet
+    val anyModalOpen = showSettingsSheet || showHistorySheet || showFavoritesSheet || showAboutSheet || updateInfo != null
 
     BackHandler(enabled = drawerState.isOpen) {
         scope.launch { drawerState.close() }
     }
 
     BackHandler(enabled = !drawerState.isOpen && !anyModalOpen && selectedTab != StylishTab.STYLE_FONT) {
-        selectedTab = StylishTab.STYLE_FONT
+        showPage(StylishTab.STYLE_FONT)
     }
 
     val openDrawer: () -> Unit = {
@@ -271,6 +267,17 @@ fun StylishTextApp(
             clipboardManager.setText(AnnotatedString(text))
             viewModel.recordCopyHistory(text, sourceLabel)
             viewModel.showToast(context.getString(R.string.copied_toast))
+        }
+    }
+
+    val copySymbolWithFeedback: (String, String) -> Unit = { text, sourceLabel ->
+        if (text.isNotBlank()) {
+            clipboardManager.setText(AnnotatedString(text))
+            viewModel.recordCopyHistory(text, sourceLabel)
+            viewModel.showToast(
+                message = context.getString(R.string.symbol_copied_toast),
+                durationMs = 1000L,
+            )
         }
     }
 
@@ -330,7 +337,7 @@ fun StylishTextApp(
                     if (!useNavigationRail) {
                         StylishBottomNavBar(
                             selectedTab = selectedTab,
-                            onSelectTab = { selectedTab = it },
+                            onSelectTab = showPage,
                         )
                     }
                 },
@@ -344,7 +351,7 @@ fun StylishTextApp(
                         if (useNavigationRail) {
                             StylishNavRail(
                                 selectedTab = selectedTab,
-                                onSelectTab = { selectedTab = it },
+                                onSelectTab = showPage,
                             )
                         }
 
@@ -353,69 +360,62 @@ fun StylishTextApp(
                                 .weight(1f)
                                 .fillMaxHeight(),
                         ) {
-                            AnimatedContent(
-                                targetState = selectedTab,
-                                transitionSpec = {
-                                    val forward = targetState.ordinal >= initialState.ordinal
-                                    if (forward) {
-                                        (slideInHorizontally(
-                                            animationSpec = tween(240, easing = FastOutSlowInEasing),
-                                        ) { it / 6 } + fadeIn(tween(220))) togetherWith
-                                            (slideOutHorizontally(
-                                                animationSpec = tween(240, easing = FastOutSlowInEasing),
-                                            ) { -it / 6 } + fadeOut(tween(180)))
-                                    } else {
-                                        (slideInHorizontally(
-                                            animationSpec = tween(240, easing = FastOutSlowInEasing),
-                                        ) { -it / 6 } + fadeIn(tween(220))) togetherWith
-                                            (slideOutHorizontally(
-                                                animationSpec = tween(240, easing = FastOutSlowInEasing),
-                                            ) { it / 6 } + fadeOut(tween(180)))
-                                    }
-                                },
-                                label = "tab_slide_fade",
-                            ) { tab ->
-                                stateHolder.SaveableStateProvider(key = tab.name) {
-                                    when (tab) {
-                                        StylishTab.STYLE_FONT -> StyleFontScreen(
-                                            uiState = styleFontState,
-                                            themeMode = themeMode,
-                                            previewTextSize = previewTextSize,
-                                            favoriteStyleIds = favoriteStyleIds,
-                                            copyHistory = copyHistory,
-                                            isOverlayOpen = drawerState.isOpen || anyModalOpen,
-                                            onOpenDrawer = openDrawer,
-                                            onToggleTheme = toggleTheme,
-                                            onInputChange = viewModel::onStyleInputChange,
-                                            onCopyStyle = copyWithFeedback,
-                                            onToggleFavorite = viewModel::toggleFavoriteStyle,
-                                        )
+                            StylishTab.entries.forEach { tab ->
+                                if (tab.name in visitedTabNames) {
+                                    val isActive = tab == selectedTab
+                                    val pageAlpha by animateFloatAsState(
+                                        targetValue = if (isActive) 1f else 0f,
+                                        animationSpec = tween(durationMillis = 120),
+                                        label = "page_fade_${tab.name}",
+                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .cachedPageVisibility(visible = isActive)
+                                            .graphicsLayer { alpha = pageAlpha },
+                                    ) {
+                                        when (tab) {
+                                            StylishTab.STYLE_FONT -> StyleFontScreen(
+                                                uiState = styleFontState,
+                                                themeMode = themeMode,
+                                                previewTextSize = previewTextSize,
+                                                favoriteStyleIds = favoriteStyleIds,
+                                                copyHistory = copyHistory,
+                                                isOverlayOpen = drawerState.isOpen || anyModalOpen,
+                                                onOpenDrawer = openDrawer,
+                                                onToggleTheme = toggleTheme,
+                                                onInputChange = viewModel::onStyleInputChange,
+                                                onCopyStyle = copyWithFeedback,
+                                                onCopySymbol = copySymbolWithFeedback,
+                                                onToggleFavorite = viewModel::toggleFavoriteStyle,
+                                            )
 
-                                        StylishTab.WORD_REPEATER -> WordRepeaterScreen(
-                                            uiState = wordRepeaterState,
-                                            themeMode = themeMode,
-                                            onOpenDrawer = openDrawer,
-                                            onToggleTheme = toggleTheme,
-                                            onWordChange = viewModel::onRepeaterWordChange,
-                                            onLimitChange = viewModel::onRepeaterLimitChange,
-                                            onShapeSelected = viewModel::onShapeSelected,
-                                            onRepeatClick = {
-                                                val generated = viewModel.generateRepeatedOutput()
-                                                if (!generated) {
-                                                    viewModel.showToast(context.getString(R.string.empty_copy_hint))
-                                                }
-                                            },
-                                            onResetClick = viewModel::resetWordRepeater,
-                                        )
+                                            StylishTab.WORD_REPEATER -> WordRepeaterScreen(
+                                                uiState = wordRepeaterState,
+                                                themeMode = themeMode,
+                                                onOpenDrawer = openDrawer,
+                                                onToggleTheme = toggleTheme,
+                                                onWordChange = viewModel::onRepeaterWordChange,
+                                                onLimitChange = viewModel::onRepeaterLimitChange,
+                                                onShapeSelected = viewModel::onShapeSelected,
+                                                onRepeatClick = {
+                                                    val generated = viewModel.generateRepeatedOutput()
+                                                    if (!generated) {
+                                                        viewModel.showToast(context.getString(R.string.empty_copy_hint))
+                                                    }
+                                                },
+                                                onResetClick = viewModel::resetWordRepeater,
+                                            )
 
-                                        StylishTab.KAMU -> KamuScreen(
-                                            themeMode = themeMode,
-                                            notificationsEnabled = notificationsEnabled,
-                                            onOpenDrawer = openDrawer,
-                                            onToggleTheme = toggleTheme,
-                                            onToggleNotifications = viewModel::setNotificationsEnabled,
-                                            onShowMessage = viewModel::showToast,
-                                        )
+                                            StylishTab.KAMU -> KamuScreen(
+                                                themeMode = themeMode,
+                                                notificationsEnabled = notificationsEnabled,
+                                                onOpenDrawer = openDrawer,
+                                                onToggleTheme = toggleTheme,
+                                                onToggleNotifications = viewModel::setNotificationsEnabled,
+                                                onShowMessage = viewModel::showToast,
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -441,6 +441,7 @@ fun StylishTextApp(
         previewTextSize = previewTextSize,
         favoriteStyles = styleFontState.styles.filter { it.id in favoriteStyleIds },
         copyHistory = copyHistory,
+        isCheckingUpdate = isCheckingUpdate,
         onDismissSettings = { showSettingsSheet = false },
         onOpenHistory = { showHistorySheet = true },
         onDismissHistory = { showHistorySheet = false },
@@ -451,9 +452,30 @@ fun StylishTextApp(
         onToggleFavorite = viewModel::toggleFavoriteStyle,
         onCopyText = copyWithFeedback,
         onClearHistory = viewModel::clearCopyHistory,
+        onCheckForUpdate = { viewModel.checkForUpdate(manual = true) },
         onShowMessage = viewModel::showToast,
     )
+
+    UpdateAvailableDialog(
+        updateInfo = updateInfo,
+        onDismiss = viewModel::dismissUpdateDialog,
+        onOpenUrlFailed = {
+            viewModel.showToast(context.getString(R.string.update_open_url_error))
+        },
+    )
 }
+
+private fun Modifier.cachedPageVisibility(visible: Boolean): Modifier =
+    this.layout { measurable, constraints ->
+        if (!visible) {
+            layout(0, 0) {}
+        } else {
+            val placeable = measurable.measure(constraints)
+            layout(placeable.width, placeable.height) {
+                placeable.placeRelative(0, 0)
+            }
+        }
+    }
 
 @Composable
 private fun StylishBottomNavBar(
